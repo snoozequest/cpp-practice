@@ -10,14 +10,19 @@ int main(){
     }
     int q, l, r;
     cin >> q;
+    int prefix[n];
+    prefix[0] = arr[0];
+    for(int i = 1; i < n; i++){
+        prefix[i] = prefix[i-1] + arr[i];
+    }
     for(int i = 0; i < q; i++){
         int sum = 0;
         cin >> l >> r;
-        while(l <= r){
-            sum += arr[l];
-            l++;
+        if(l == 0){
+            cout << prefix[r] << endl;
+        } else {
+            cout << prefix[r] - prefix[l-1] << endl;
         }
-        cout << sum << endl;
     }
     
     return 0;
